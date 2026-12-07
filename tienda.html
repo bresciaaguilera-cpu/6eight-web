@@ -366,6 +366,11 @@
 <script>
   const productos = [
     {
+      cat:'juego', id:'el-ultimo-tren', nombre:'El último tren',
+      desc:'Un escape room para dos. Resolved cinco enigmas antes de que salga el tren.',
+      href:'/el-ultimo-tren', c1:'#22362B', c2:'#C9A57A', micro:'Escape room para dos'
+    },
+    {
       cat:'insignia', nombre:'Inspired by 68',
       desc:'68 paradas para volver a poner vuestra relación en movimiento.',
       precio:'17,90 €', href:'/inspired-by-68', disponible:true, id:'inspired-by-68',
@@ -475,7 +480,7 @@
     return {insignia:'Producto insignia', personalizado:'Personalizado', juego:'Juego / calendario', kit:'Kit de regalo', packs:'Pack ahorro'}[cat] || '';
   }
 
-  const starterProducts = ['cuanto-me-conoces', 'calendario-12-citas', 'juego-preguntas-parejas'];
+  const starterProducts = ['el-ultimo-tren', 'cuanto-me-conoces', 'calendario-12-citas', 'juego-preguntas-parejas'];
   function render(cat='todos'){
     const lista = (cat === 'todos' ? productos : productos.filter(p => p.cat === cat)).map(producto => {
       const id = producto.id || producto.href.slice(1);

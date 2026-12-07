@@ -43,17 +43,17 @@ async function request(handler, req) {
   return result;
 }
 
-test("catalogue has the same twelve public items and prices", () => {
+test("catalogue matches the server products and prices", () => {
   const ctx = { window: {} };
   vm.runInNewContext(readFileSync("shop-catalog.js", "utf8"), ctx);
   const { ShopCatalog } = ctx.window;
-  assert.equal(Object.values(ShopCatalog).filter(p => p.core && !p.includes).length, 12);
+  assert.equal(Object.values(ShopCatalog).filter(p => p.core && !p.includes).length, 13);
   for (const [id, item] of Object.entries(ShopCatalog)) {
     assert.equal(item.p, PRODUCTS[id].precioCentimos);
     assert.equal(item.n, PRODUCTS[id].nombre);
   }
   assert.equal(PRODUCTS["calendario-12-citas"].pdfPathname, "edicion-adviento-v2/calendario-12-citas.pdf");
-  assert.equal(new Set(Object.values(PRODUCTS).filter(p => p.pdfPathname).map(p => p.pdfPathname)).size, 14);
+  assert.equal(new Set(Object.values(PRODUCTS).filter(p => p.pdfPathname).map(p => p.pdfPathname)).size, 15);
 });
 
 test("checkout checks all order files, marks the welcome gift for verification and rejects live keys", async () => {
@@ -74,6 +74,25 @@ test("checkout checks all order files, marks the welcome gift for verification a
   assert.equal(checkoutInput.metadata.deliverIds, "calendario-12-citas");
   assert.equal(checkoutInput.metadata.welcomeEligible, "1");
   assert.equal((await request(checkout, { method: "POST", body: { productIds: ["12-mini-citas"] } })).status, 400);
+});
+
+test("the escape room costs €7.90 and uses the private download flow", async () => {
+  process.env.STRIPE_SECRET_KEY = "sk_test_fixture";
+  unavailable.clear();
+  calls.length = 0;
+  const purchase = await request(checkout, { method: "POST", body: { productIds: ["el-ultimo-tren"] } });
+  assert.equal(purchase.status, 200);
+  assert.equal(checkoutInput.line_items[0].price_data.unit_amount, 790);
+  assert.equal(checkoutInput.metadata.welcomeEligible, "1");
+  const pathname = "edicion-adviento-v2/el-ultimo-tren.pdf";
+  assert.deepEqual(calls, [[pathname, undefined]]);
+
+  currentSession = { mode: "payment", payment_status: "paid", metadata: { deliverIds: "el-ultimo-tren" } };
+  const result = await request(download, { method: "GET", query: { session_id: "cs_test_escape" } });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.descargas[0].archivo, "el-ultimo-tren.pdf");
+  assert.deepEqual(calls.at(-1), [pathname, true]);
+  currentSession = undefined;
 });
 
 test("checkout totals include the optional questions PDF", async () => {
