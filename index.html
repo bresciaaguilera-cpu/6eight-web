@@ -240,29 +240,23 @@
   @media(min-width:640px){ .footer-bottom{flex-direction:row; justify-content:space-between;} }
 
   /* ---------- PORTADA ---------- */
-  .route-hero{padding:clamp(28px,6vw,76px) 0}
-  .route-hero-grid{display:grid;align-items:center;gap:clamp(24px,5vw,64px)}
-  @media(min-width:860px){.route-hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
-  .route-hero h1{max-width:17ch;font-size:clamp(2.1rem,5.1vw,3.7rem);line-height:1.12;margin:0 0 14px}
-  .route-hero p{max-width:42ch;font-size:1.03rem}
-  .route-hero .route-hook{margin:0 0 12px;color:#854523;font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:700;line-height:1.25}
-  .route-hero .btn-row{margin-top:22px;gap:10px 12px;flex-direction:row;flex-wrap:wrap}
-  .route-hero .btn{display:inline-flex;justify-content:center;align-items:center;width:auto;min-height:52px;padding:12px clamp(15px,2.2vw,24px);font-size:clamp(.98rem,2vw,1.1rem);font-weight:700}
-  .route-hero a:focus-visible{outline:2px solid var(--verde);outline-offset:4px}
-  .route-hero .route-trust{margin-top:14px;font-size:.88rem;color:var(--verde)}
-  .cover-route{position:relative;isolation:isolate;width:100%;max-width:650px;aspect-ratio:4/3;justify-self:center}
-  .cover-route-photo{position:absolute;display:block;overflow:hidden;border:clamp(4px,1vw,8px) solid #fff;background:#e8dccb;box-shadow:0 10px 26px rgba(46,48,45,.19)}
-  .cover-route-photo img{width:100%;height:100%;object-fit:cover}
-  .cover-route-start{inset:7% 32% 20% 2%;transform:rotate(-3deg)}
-  .cover-route-road{inset:0 3% 60% 57%;transform:rotate(4deg)}
-  .cover-route-pdf{inset:29% 4% 1% 46%;transform:rotate(3deg);z-index:2;background:#f9f4e9}
-  .cover-route-pdf img{object-fit:contain}
-  .cover-route-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 2px #302a23)}
-  .cover-route-line path{fill:none;stroke:#fff2d9;stroke-width:2.5;stroke-dasharray:6 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
-  .cover-route-stop{position:absolute;z-index:4;transform:translate(-50%,-50%);padding:4px 8px;background:var(--crema);color:var(--verde);border:1px solid var(--terracota);font-size:clamp(.75rem,1.4vw,.9rem);font-weight:700;white-space:nowrap;pointer-events:none}
-  .cover-route-stop-start{left:13%;top:63%}
-  .cover-route-stop-road{left:45%;top:42%}
-  .cover-route-stop-pdf{right:0;bottom:1%;transform:rotate(3deg)}
+  .route-hero{padding:clamp(20px,5vw,68px) 0}
+  .route-hero-grid{display:grid;align-items:center;gap:clamp(20px,4vw,48px)}
+  @media(min-width:860px){.route-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+  .route-hero h1{max-width:18ch;font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.08;margin:0 0 12px}
+  .route-hero .route-hook{margin-bottom:6px;color:#854523;font-weight:700}
+  .route-hero .route-description{max-width:42ch}
+  .route-hero .btn-row{margin-top:16px;gap:8px 16px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .route-hero .btn{display:inline-flex;justify-content:center;align-items:center;width:auto;min-height:48px;padding:11px 16px;font-size:1rem;font-weight:700}
+  .route-hero :is(a,button,summary):focus-visible{outline:2px solid var(--verde);outline-offset:4px}
+  .route-hero .route-trust{margin-top:8px;font-size:.88rem;color:var(--verde)}
+  .route-hero .route-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+  .home-ticket{display:grid;grid-template-columns:minmax(0,1fr) clamp(74px,18vw,148px);align-items:center;gap:clamp(12px,3vw,26px);padding:clamp(14px,3vw,30px);background:#fffaf0;border-block:2px dashed #b87460;color:var(--verde)}
+  .home-ticket h2{font-size:clamp(1.05rem,2.4vw,1.6rem)}
+  .home-ticket .ticket-code{margin:4px 0;font:700 clamp(1.35rem,4vw,2.3rem)/1.2 ui-monospace,monospace;letter-spacing:.14em}
+  .home-ticket p{font-size:.92rem}
+  .home-ticket summary{display:list-item;width:fit-content;padding:9px 0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .home-ticket img{display:block;width:100%;height:auto;box-shadow:0 7px 18px #22362b38}
   .origin-top{background:var(--verde);color:var(--crema);padding:36px 0}
   .origin-grid{display:grid;gap:20px;align-items:center}@media(min-width:760px){.origin-grid{grid-template-columns:130px 1fr auto}}
   .origin-num{font:700 72px var(--font-display);color:var(--kraft);line-height:.9}
@@ -278,7 +272,6 @@
 
 </style>
 <link rel="stylesheet" href="/cart.css">
-<link rel="stylesheet" href="/escape-room.css">
 <link rel="stylesheet" href="/brand68.css">
 <style>
 .home-header.home-header{background:#22362b;color:#f7efe2;border-bottom:3px solid #b87460}
@@ -290,8 +283,6 @@
 .home-header :is(a,button):focus-visible{outline:2px solid #f2c6b4;outline-offset:4px}
 </style>
 <style>
-.entry-banner{background:#e8e9df;padding:10px 0;text-align:center;color:var(--verde);font-size:.9rem}
-.entry-banner .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 16px}
 .christmas-campaign{background:#e8e9df;padding:16px 0;color:var(--verde)}
 .christmas-campaign[hidden]{display:none}
 .christmas-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;text-align:center}
@@ -326,31 +317,33 @@
   </div>
 </header>
 
-<div class="entry-banner">
-  <p class="wrap"><strong>PDF para parejas desde 7,90&nbsp;€</strong><span>12 minicitas de regalo en vuestro primer pedido.</span></p>
-</div>
-
-<!-- HERO -->
+<main>
 <section class="route-hero">
   <div class="wrap route-hero-grid">
     <div>
-      <p class="route-hook">Escape room imprimible para dos</p>
-      <h1>¿Cogeréis el último tren?</h1>
-      <p>Vuestros billetes están bajo llave. Resolved cinco enigmas juntos y abrid la taquilla antes de que salga el tren.</p>
+      <p class="route-hook">El último tren</p>
+      <h1>Un escape room para dos, en casa</h1>
+      <p class="route-description">Vuestros billetes están bajo llave. Resolved cinco enigmas antes de que salga el tren.</p>
       <div class="btn-row">
-        <a href="/el-ultimo-tren" class="btn btn-primary">Ver el juego · 7,90&nbsp;€</a>
-        <a href="/el-ultimo-tren#muestra" class="btn btn-secondary">Probar un enigma</a>
+        <button type="button" class="btn btn-primary" data-cart-add="el-ultimo-tren">Añadir a la cesta · 7,90&nbsp;€</button>
+        <a class="route-link" href="/el-ultimo-tren">Ver qué incluye</a>
       </div>
-      <p class="route-trust">Descarga inmediata · Solo necesitáis un lápiz<br><a href="#jugar">Ver más planes gratis</a></p>
+      <p class="route-trust"><strong>12 minicitas de regalo</strong> en vuestro primer pedido.</p>
+      <p class="route-trust">PDF al instante · Solo necesitáis un lápiz</p>
+      <a class="route-link" href="/tienda">Ver otros juegos y planes</a>
     </div>
-    <a class="escape-preview" href="/el-ultimo-tren#muestra">
-      <img src="/covers/el-ultimo-tren.jpg" alt="Portada de El último tren" width="600" height="849" fetchpriority="high">
-      <div class="escape-preview-ticket">
-        <span class="escape-label">Muestra del juego</span>
-        <strong>DJODP</strong>
-        <span>Retroceded una letra en el alfabeto. ¿Qué cifra aparece?</span>
+    <div class="home-ticket">
+      <div>
+        <h2>Probad un enigma gratis</h2>
+        <p class="ticket-code">DJODP</p>
+        <p>Cambiad cada letra por la anterior del alfabeto. ¿Qué número aparece?</p>
+        <details data-escape-sample>
+          <summary>Ver respuesta</summary>
+          <p>Sale <strong>CINCO</strong>. Ya tenéis una de las cinco cifras de la clave.</p>
+        </details>
       </div>
-    </a>
+      <img src="/covers/el-ultimo-tren.jpg" alt="Portada del PDF El último tren" width="600" height="849" fetchpriority="high">
+    </div>
   </div>
 </section>
 
@@ -453,6 +446,8 @@
   </div>
 </section>
 
+
+</main>
 
 <footer>
   <div class="wrap">

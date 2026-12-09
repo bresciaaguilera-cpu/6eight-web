@@ -30,15 +30,21 @@
     visit.updated = timestamp;
     try { sessionStorage.setItem(key, JSON.stringify(visit)); } catch {}
     if (!send) return;
-    const { id, page, shop, cart, elapsed, pages, homeGame } = visit;
+    const { id, page, shop, cart, elapsed, pages, homeGame, escapeSample } = visit;
     fetch("/api/visit-notification", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, page, shop, cart, pages, homeGame, seconds: Math.floor(elapsed / 1000), entry: isEntry, summary }),
+      body: JSON.stringify({ id, page, shop, cart, pages, homeGame, escapeSample, seconds: Math.floor(elapsed / 1000), entry: isEntry, summary }),
       keepalive: true,
     }).catch(() => {});
   }
   document.addEventListener("68inspired:cart-add", event => {
     if (!visit.cart.includes(event.detail)) visit.cart.push(event.detail);
+    save();
+  });
+  const sample = document.querySelector("[data-escape-sample]");
+  sample?.addEventListener("toggle", () => {
+    if (!sample.open || visit.escapeSample) return;
+    visit.escapeSample = true;
     save();
   });
   function pause() {
