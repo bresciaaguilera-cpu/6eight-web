@@ -66,7 +66,7 @@
   nav.main-nav .shop-nav-link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;}
   @media(max-width:859px){
     .home-header .header-inner{flex-direction:column;align-items:stretch;padding:8px 14px 0!important;}
-    .home-header .logo{align-self:center;}
+    .home-header .logo{align-self:flex-start;}
     .home-header nav.main-nav{justify-content:center;flex-wrap:wrap;column-gap:clamp(8px,2.6vw,22px);row-gap:0;font-size:clamp(.79rem,2.7vw,.96rem);}
   }
 
@@ -285,19 +285,20 @@
 .home-header :is(a,button):focus-visible{outline:2px solid #f2c6b4;outline-offset:4px}
 </style>
 <style>
-.welcome-offer{background:#e8e9df;color:#22362b;text-align:center;overflow:hidden}
-.welcome-offer a{display:block;padding:9px 16px;font-size:.88rem;line-height:1.35}
+.welcome-offer{display:flex;align-items:stretch;background:#e8e9df;color:#22362b;text-align:center;border-bottom:1px solid #22362b20}
+.welcome-offer a{display:block;flex:1;min-width:0;overflow:hidden;padding:9px 0;font-size:.88rem;line-height:1.35}
 .welcome-offer a:hover strong{text-decoration:underline;text-underline-offset:3px}
-.welcome-offer a:focus-visible{outline-offset:-4px}
-.welcome-offer a > span{display:inline-block}
+.welcome-offer :is(a,button):focus-visible{outline-offset:-4px}
+.offer-group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding-inline:12px}
+.offer-copy{display:none}
+.offer-toggle{flex:none;padding-inline:12px;color:inherit;font-weight:700;border-left:1px solid #22362b30;font-size:.8rem}
 @media(prefers-reduced-motion:no-preference){
-  .welcome-offer a > span{animation:welcome-slide 3.5s ease-out both}
+  .welcome-offer.is-moving .offer-track{display:flex;width:max-content;animation:offer-scroll 26s linear infinite}
+  .welcome-offer.is-moving .offer-group{display:flex;flex:none;flex-wrap:nowrap;justify-content:space-evenly;min-width:100vw;gap:clamp(28px,6vw,90px);white-space:nowrap}
+  .welcome-offer.is-paused .offer-track,.welcome-offer a:hover .offer-track,.welcome-offer a:focus-visible .offer-track{animation-play-state:paused}
 }
-@keyframes welcome-slide{
-  0%{transform:translateX(38px);opacity:0}
-  18%{opacity:1}
-  100%{transform:translateX(0);opacity:1}
-}
+@media(prefers-reduced-motion:reduce){.offer-toggle{display:none}}
+@keyframes offer-scroll{to{transform:translateX(-50%)}}
 .route-hero .purchase-facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:#22362b}
 .purchase-facts a{text-decoration:underline;text-underline-offset:3px}
 .christmas-campaign{background:#e8e9df;padding:16px 0;color:var(--verde)}
@@ -323,7 +324,21 @@
 </header>
 
 <div class="welcome-offer">
-  <a href="/tienda"><span><strong>12 minicitas de regalo</strong> en vuestro primer pedido <span aria-hidden="true">→</span></span></a>
+  <a href="/tienda">
+    <span class="offer-track">
+      <span class="offer-group">
+        <strong>Nuevos juegos para dos</strong>
+        <span>Nuevos retos para vuestra próxima cita</span>
+        <span>12 minicitas de regalo en vuestro primer pedido</span>
+      </span>
+      <span class="offer-group offer-copy" aria-hidden="true">
+        <strong>Nuevos juegos para dos</strong>
+        <span>Nuevos retos para vuestra próxima cita</span>
+        <span>12 minicitas de regalo en vuestro primer pedido</span>
+      </span>
+    </span>
+  </a>
+  <button type="button" class="offer-toggle" hidden>Pausar</button>
 </div>
 
 <main>
@@ -528,6 +543,15 @@
 </footer>
 
 <script>
+  const offerToggle = document.querySelector('.offer-toggle');
+  const offer = offerToggle.closest('.welcome-offer');
+  offerToggle.addEventListener('click', () => {
+    const paused = offer.classList.toggle('is-paused');
+    offerToggle.textContent = paused ? 'Reanudar' : 'Pausar';
+  });
+  offer.classList.add('is-moving');
+  offerToggle.hidden = false;
+
   const headerBar = document.querySelector('.header-inner');
   const updateAnchorOffset = () => {
     document.documentElement.style.setProperty('--anchor-offset', `${headerBar.offsetHeight + 12}px`);
