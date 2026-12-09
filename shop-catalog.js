@@ -2,7 +2,7 @@
 window.ShopCatalog = {
   "inspired-by-68": {
     "n": "Inspired by 68",
-    "p": 1790,
+    "p": 1490,
     "core": true
   },
   "calendario-12-citas": {
@@ -72,7 +72,7 @@ window.ShopCatalog = {
   },
   "pack-citas": {
     "n": "Pack Un año de citas",
-    "p": 2290,
+    "p": 1990,
     "core": true,
     "includes": [
       "inspired-by-68",

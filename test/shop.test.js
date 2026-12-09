@@ -52,6 +52,8 @@ test("catalogue matches the server products and prices", () => {
     assert.equal(item.p, PRODUCTS[id].precioCentimos);
     assert.equal(item.n, PRODUCTS[id].nombre);
   }
+  assert.equal(ShopCatalog["inspired-by-68"].p, 1490);
+  assert.equal(ShopCatalog["inspired-by-68"].p + ShopCatalog["calendario-12-citas"].p - ShopCatalog["pack-citas"].p, 390);
   assert.equal(PRODUCTS["calendario-12-citas"].pdfPathname, "edicion-adviento-v2/calendario-12-citas.pdf");
   assert.equal(new Set(Object.values(PRODUCTS).filter(p => p.pdfPathname).map(p => p.pdfPathname)).size, 15);
 });
@@ -145,7 +147,7 @@ test("charges for a pack once and delivers both individual PDFs", async () => {
   const buy = productIds => request(checkout, { method: "POST", body: { productIds } });
   assert.equal((await buy(["pack-citas"])).status, 200);
   assert.equal(checkoutInput.line_items.length, 1);
-  assert.equal(checkoutInput.line_items[0].price_data.unit_amount, 2290);
+  assert.equal(checkoutInput.line_items[0].price_data.unit_amount, 1990);
   assert.equal(checkoutInput.metadata.deliverIds, "inspired-by-68,calendario-12-citas");
   assert.equal((await buy(["pack-citas", "inspired-by-68"])).status, 400);
 });

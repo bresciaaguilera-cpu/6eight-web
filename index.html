@@ -138,10 +138,10 @@
   .producto-text p{color:rgba(247,239,226,.82); margin-bottom:26px; max-width:42ch;}
   .why68{font-size:.95rem; color:var(--kraft); border-bottom:1px solid var(--kraft); padding-bottom:2px;}
 
-  .paginas{flex:1; position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .paginas{flex:1; position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,2vw,14px);}
   .pagina{
     background:var(--crema); color:var(--tinta); aspect-ratio:3/4;
-    padding:16px; display:flex; flex-direction:column; justify-content:space-between;
+    padding:clamp(8px,2vw,16px); min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; justify-content:space-between;
     box-shadow:0 14px 30px rgba(0,0,0,.25);
   }
   .pagina:nth-child(2){transform:translateY(-16px);}
@@ -295,7 +295,7 @@
 <section class="route-hero">
   <div class="wrap route-hero-grid">
     <div>
-      <p class="route-hook">El último tren</p>
+      <p class="route-hook">Nuevo en 68Inspired · El último tren</p>
       <h1>Un escape room para dos, en casa</h1>
       <p class="route-description">Vuestros billetes están bajo llave. Resolved cinco enigmas antes de que salga el tren.</p>
       <div class="btn-row">
@@ -329,7 +329,7 @@
       <h2>68 paradas.<br>Una historia que todavía sigue moviéndose.</h2>
       <p>Un libro-experiencia para parejas, dividido en cuatro rutas: volver a arrancar, salir del camino conocido, conversaciones con vistas y carretera abierta. Cada parada es algo que se vive, no algo que se lee.</p>
       <div class="btn-row">
-        <a href="/inspired-by-68" class="btn btn-primary" style="background:var(--terracota);">Descubrir Inspired by 68 · 17,90&nbsp;€</a>
+        <a href="/inspired-by-68" class="btn btn-primary" style="background:var(--terracota);">Descubrir Inspired by 68 · 14,90&nbsp;€</a>
       </div>
       <p style="margin-top:20px;"><a href="#historia" class="why68">¿Por qué 68?</a></p>
     </div>
