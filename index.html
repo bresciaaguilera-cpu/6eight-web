@@ -61,6 +61,8 @@
     display:flex; align-items:baseline; gap:2px;
   }
   .logo .six{color:var(--terracota);}
+  .home-brand{display:flex;align-items:center;gap:8px 13px;min-width:0}
+  .home-tagline{max-width:23ch;color:#f7efe2;font-size:clamp(.65rem,1.05vw,.78rem);line-height:1.28}
   nav.main-nav{display:flex;align-items:center;gap:clamp(8px,2.4vw,34px);font-size:.98rem;font-weight:600;}
   nav.main-nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;}
   nav.main-nav .shop-nav-link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;}
@@ -280,6 +282,7 @@
 
 </style>
 <link rel="stylesheet" href="/cart.css">
+<link rel="stylesheet" href="/enigma-email.css">
 <link rel="stylesheet" href="/brand68.css">
 <style>
 .home-header.home-header{background:#22362b;color:#f7efe2;border-bottom:3px solid #b87460}
@@ -313,7 +316,10 @@
 
 <header class="home-header">
   <div class="header-inner wrap">
-    <a href="/" class="logo"><span class="six">68</span>INSPIRED</a>
+    <div class="home-brand">
+      <a href="/" class="logo"><span class="six">68</span>INSPIRED</a>
+      <span class="home-tagline">Hecho para parejas que todavía quieren descubrirse</span>
+    </div>
     <nav class="main-nav" aria-label="Menú principal">
       <a href="#historia">Por qué 68</a>
       <a href="#jugar">Probar gratis</a>
@@ -402,6 +408,19 @@
             <a class="route-link" href="/tienda">Ver toda la tienda</a>
           </div>
         </details>
+      </div>
+      <div class="enigma-email">
+        <h2>¿Queréis otro enigma?</h2>
+        <p>Os mandamos gratis el reto de las tres taquillas.</p>
+        <form data-enigma-email action="/api/enigma-email" method="post">
+          <label for="enigma-address">Vuestro correo electrónico</label>
+          <div class="enigma-email-inputs">
+            <input id="enigma-address" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <button type="submit">Enviadme el enigma</button>
+          </div>
+          <p class="enigma-email-note">Usaremos vuestro correo para enviaros el enigma. <a href="/privacidad">Privacidad</a>.</p>
+          <p class="enigma-email-status" role="status"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -539,7 +558,6 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 68INSPIRED</span>
-      <span>Hecho para parejas que todavía quieren descubrirse</span>
     </div>
   </div>
 </footer>
@@ -573,6 +591,7 @@
 
 <script src="/shop-catalog.js"></script>
 <script src="/cart.js"></script>
+<script src="/enigma-email.js" defer></script>
 <script src="/visit-notification.js" defer></script>
 </body>
 </html>

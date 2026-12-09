@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap">
   <link rel="stylesheet" href="/escape-room.css">
   <link rel="stylesheet" href="/cart.css">
+<link rel="stylesheet" href="/enigma-email.css">
 </head>
 <body class="escape-page">
   <header class="escape-header">
@@ -54,6 +55,19 @@
       </div>
       <img src="/images/muestras/el-ultimo-tren-enigma.webp" alt="Página del billete cifrado con el mensaje DJODP y un alfabeto de referencia" width="540" height="764" loading="lazy">
     </section>
+    <div class="enigma-email">
+      <h2>¿Queréis otro enigma?</h2>
+      <p>Os mandamos gratis el reto de las tres taquillas.</p>
+      <form data-enigma-email action="/api/enigma-email" method="post">
+        <label for="enigma-address">Vuestro correo electrónico</label>
+        <div class="enigma-email-inputs">
+          <input id="enigma-address" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <button type="submit">Enviadme el enigma</button>
+        </div>
+        <p class="enigma-email-note">Usaremos vuestro correo para enviaros el enigma. <a href="/privacidad">Privacidad</a>.</p>
+        <p class="enigma-email-status" role="status"></p>
+      </form>
+    </div>
     <section class="escape-gift" aria-labelledby="escape-gift-title">
       <h2 id="escape-gift-title">12 minicitas por 0&nbsp;€ en vuestro primer pedido</h2>
       <p>Un PDF con doce planes cortos para vuestra próxima cita. Aquí van dos de los que incluye:</p>
@@ -91,6 +105,7 @@
   </footer>
   <script src="/shop-catalog.js"></script>
   <script src="/cart.js"></script>
-  <script src="/visit-notification.js" defer></script>
+  <script src="/enigma-email.js" defer></script>
+<script src="/visit-notification.js" defer></script>
 </body>
 </html>
