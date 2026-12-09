@@ -288,19 +288,16 @@
 .welcome-offer{display:flex;align-items:stretch;background:#e8e9df;color:#22362b;text-align:center;border-bottom:1px solid #22362b20}
 .welcome-offer a{display:block;flex:1;min-width:0;overflow:hidden;padding:9px 0;font-size:.88rem;line-height:1.35}
 .welcome-offer a:hover strong{text-decoration:underline;text-underline-offset:3px}
-.welcome-offer :is(a,button):focus-visible{outline-offset:-4px}
+.welcome-offer a:focus-visible{outline-offset:-4px}
 .offer-group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding-inline:12px}
 .offer-copy{display:none}
-.offer-toggle{flex:none;padding-inline:12px;color:inherit;font-weight:700;border-left:1px solid #22362b30;font-size:.8rem}
 @media(prefers-reduced-motion:no-preference){
-  .welcome-offer.is-moving .offer-track{display:flex;width:max-content;animation:offer-scroll 26s linear infinite}
-  .welcome-offer.is-moving .offer-group{display:flex;flex:none;flex-wrap:nowrap;justify-content:space-evenly;min-width:100vw;gap:clamp(28px,6vw,90px);white-space:nowrap}
-  .welcome-offer.is-paused .offer-track,.welcome-offer a:hover .offer-track,.welcome-offer a:focus-visible .offer-track{animation-play-state:paused}
+  .welcome-offer .offer-track{display:flex;width:max-content;animation:offer-scroll 26s linear infinite}
+  .welcome-offer .offer-group{display:flex;flex:none;flex-wrap:nowrap;justify-content:space-evenly;min-width:100vw;gap:clamp(28px,6vw,90px);white-space:nowrap}
+  .welcome-offer a:hover .offer-track,.welcome-offer a:focus-visible .offer-track{animation-play-state:paused}
 }
-@media(prefers-reduced-motion:reduce){.offer-toggle{display:none}}
 @keyframes offer-scroll{to{transform:translateX(-50%)}}
 .route-hero .purchase-facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:#22362b}
-.purchase-facts a{text-decoration:underline;text-underline-offset:3px}
 .christmas-campaign{background:#e8e9df;padding:16px 0;color:var(--verde)}
 .christmas-campaign[hidden]{display:none}
 .christmas-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;text-align:center}
@@ -329,16 +326,15 @@
       <span class="offer-group">
         <strong>Nuevos juegos para dos</strong>
         <span>Nuevos retos para vuestra próxima cita</span>
-        <span>12 minicitas de regalo en vuestro primer pedido</span>
+        <span><strong>12 minicitas por 0&nbsp;€</strong> en vuestro primer pedido</span>
       </span>
       <span class="offer-group offer-copy" aria-hidden="true">
         <strong>Nuevos juegos para dos</strong>
         <span>Nuevos retos para vuestra próxima cita</span>
-        <span>12 minicitas de regalo en vuestro primer pedido</span>
+        <span><strong>12 minicitas por 0&nbsp;€</strong> en vuestro primer pedido</span>
       </span>
     </span>
   </a>
-  <button type="button" class="offer-toggle" hidden>Pausar</button>
 </div>
 
 <main>
@@ -356,7 +352,6 @@
       <ul class="purchase-facts" aria-label="Información de compra">
         <li>Pago a través de Stripe</li>
         <li>Compra sin cuenta</li>
-        <li><a href="/preguntas-frecuentes">Ayuda con vuestro pedido</a></li>
       </ul>
       <a class="route-link" href="#ruta-pdf">Explorar los PDF</a>
     </div>
@@ -543,15 +538,6 @@
 </footer>
 
 <script>
-  const offerToggle = document.querySelector('.offer-toggle');
-  const offer = offerToggle.closest('.welcome-offer');
-  offerToggle.addEventListener('click', () => {
-    const paused = offer.classList.toggle('is-paused');
-    offerToggle.textContent = paused ? 'Reanudar' : 'Pausar';
-  });
-  offer.classList.add('is-moving');
-  offerToggle.hidden = false;
-
   const headerBar = document.querySelector('.header-inner');
   const updateAnchorOffset = () => {
     document.documentElement.style.setProperty('--anchor-offset', `${headerBar.offsetHeight + 12}px`);

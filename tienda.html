@@ -481,6 +481,7 @@
   }
 
   const starterProducts = ['el-ultimo-tren', 'cuanto-me-conoces', 'calendario-12-citas', 'juego-preguntas-parejas'];
+  const formatPrice = cents => (cents / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
   function render(cat='todos'){
     const lista = (cat === 'todos' ? productos : productos.filter(p => p.cat === cat)).map(producto => {
       const id = producto.id || producto.href.slice(1);
@@ -488,7 +489,8 @@
       const disponible = Boolean(item?.core);
       return {
         ...producto, id, disponible,
-        precio: disponible ? (item.p / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : producto.precio,
+        precio: disponible ? formatPrice(item.p) : producto.precio,
+        porSeparado: item?.includes ? formatPrice(item.includes.reduce((total, id) => total + window.ShopCatalog[id].p, 0)) : null,
         img: disponible ? '/covers/' + (producto.cover || id) + '.jpg' : null,
       };
     });
@@ -526,6 +528,7 @@
               <div>
                 <span class="price-label">Precio</span>
                 <strong class="card-precio">${p.precio}</strong>
+                ${p.porSeparado ? `<small><s>${p.porSeparado}</s> por separado</small>` : ''}
               </div>
               <span class="instant-note">Descarga tras el pago</span>
             </div>
