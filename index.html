@@ -233,6 +233,10 @@
   @media(min-width:860px){.route-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.route-hero-copy{padding-top:clamp(35px,6vw,88px)}}
   .route-hero h1{max-width:18ch;font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.08;margin:0 0 12px}
   .route-hero .route-hook{margin-bottom:6px;color:#854523;font-weight:700}
+  .route-hero .route-labels{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
+  .route-labels .route-hook{margin:0}
+  .featured-pick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid #ad794c;border-radius:20px;background:#f3e5cd;color:#654127;font-size:.81rem;font-weight:700}
+  .featured-pick span{color:#995e2f;font-size:.98rem;line-height:1}
   .route-hero .route-description{max-width:42ch}
   .route-hero .btn-row{margin-top:16px;gap:8px 16px;flex-direction:row;flex-wrap:wrap;align-items:center}
   .route-hero .btn{display:inline-flex;justify-content:center;align-items:center;width:auto;min-height:48px;padding:11px 16px;font-size:1rem;font-weight:700}
@@ -341,7 +345,10 @@
 <section class="route-hero">
   <div class="wrap route-hero-grid">
     <div class="route-hero-copy">
-      <p class="route-hook">Nuevo en 68Inspired · El último tren</p>
+      <div class="route-labels">
+        <p class="route-hook">Nuevo · El último tren</p>
+        <span class="featured-pick"><span aria-hidden="true">★</span> Selección de 68Inspired</span>
+      </div>
       <h1>Un escape room para dos, en casa</h1>
       <p class="route-description">Vuestros billetes están bajo llave. Resolved cinco enigmas antes de que salga el tren.</p>
       <div class="btn-row">
