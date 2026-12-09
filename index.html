@@ -230,7 +230,7 @@
   /* ---------- PORTADA ---------- */
   .route-hero{padding:clamp(20px,5vw,68px) 0}
   .route-hero-grid{display:grid;align-items:center;gap:clamp(20px,4vw,48px)}
-  @media(min-width:860px){.route-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+  @media(min-width:860px){.route-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.route-hero-copy{padding-top:clamp(35px,6vw,88px)}}
   .route-hero h1{max-width:18ch;font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.08;margin:0 0 12px}
   .route-hero .route-hook{margin-bottom:6px;color:#854523;font-weight:700}
   .route-hero .route-description{max-width:42ch}
@@ -245,6 +245,22 @@
   .home-ticket p{font-size:.92rem}
   .home-ticket summary{display:list-item;width:fit-content;padding:9px 0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .home-ticket img{display:block;width:100%;height:auto;box-shadow:0 7px 18px #22362b38}
+  .home-hero-side{display:grid;min-width:0;gap:14px}
+  .pdf-trail{min-width:0;background:#efe5d6;padding:clamp(12px,2.4vw,25px);color:var(--verde);border-radius:4px}
+  .pdf-trail h2{font-size:clamp(1.15rem,2.5vw,1.6rem)}
+  .trail-stops{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.4vw,16px);margin-top:12px}
+  .trail-stops::before{content:"";position:absolute;inset:5px 16.66% auto;border-top:2px dashed #aa6d52}
+  .trail-stops li,.trail-more li{min-width:0;text-align:center}
+  .pdf-trail li a{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:clamp(.78rem,1.35vw,.96rem);font-weight:700;line-height:1.25}
+  .pdf-trail li a:hover span{text-decoration:underline;text-underline-offset:3px}
+  .trail-stops a::before{content:"";position:relative;width:12px;height:12px;border:2px solid #aa6d52;border-radius:50%;background:#fffaf0}
+  .pdf-trail img{width:min(100%,92px);height:auto;aspect-ratio:340/480;object-fit:contain;box-shadow:0 4px 10px #22362b26}
+  .trail-stops li:first-child img{transform:rotate(-4deg)}
+  .trail-stops li:last-child img{transform:rotate(4deg)}
+  .pdf-trail details{margin-top:14px;border-top:1px solid #22362b33}
+  .pdf-trail summary{width:fit-content;padding:10px 0 2px;font-size:.94rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .trail-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:12px}
+  .trail-links{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:8px}
   .origin-top{background:var(--verde);color:var(--crema);padding:36px 0}
   .origin-grid{display:grid;gap:20px;align-items:center}@media(min-width:760px){.origin-grid{grid-template-columns:130px 1fr auto}}
   .origin-num{font:700 72px var(--font-display);color:var(--kraft);line-height:.9}
@@ -294,7 +310,7 @@
 <main>
 <section class="route-hero">
   <div class="wrap route-hero-grid">
-    <div>
+    <div class="route-hero-copy">
       <p class="route-hook">Nuevo en 68Inspired · El último tren</p>
       <h1>Un escape room para dos, en casa</h1>
       <p class="route-description">Vuestros billetes están bajo llave. Resolved cinco enigmas antes de que salga el tren.</p>
@@ -304,19 +320,49 @@
       </div>
       <p class="route-trust"><strong>12 minicitas de regalo</strong> en vuestro primer pedido.</p>
       <p class="route-trust">PDF al instante · Solo necesitáis un lápiz</p>
-      <a class="route-link" href="/tienda">Ver otros juegos y planes</a>
+      <a class="route-link" href="#ruta-pdf">Explorar los PDF</a>
     </div>
-    <div class="home-ticket">
-      <div>
-        <h2>Probad un enigma gratis</h2>
-        <p class="ticket-code">DJODP</p>
-        <p>Cambiad cada letra por la anterior del alfabeto. ¿Qué número aparece?</p>
-        <details data-escape-sample>
-          <summary>Ver respuesta</summary>
-          <p>Sale <strong>CINCO</strong>. Ya tenéis una de las cinco cifras de la clave.</p>
+    <div class="home-hero-side">
+      <div class="home-ticket">
+        <div>
+          <h2>Probad un enigma gratis</h2>
+          <p class="ticket-code">DJODP</p>
+          <p>Cambiad cada letra por la anterior del alfabeto. ¿Qué número aparece?</p>
+          <details data-escape-sample>
+            <summary>Ver respuesta</summary>
+            <p>Sale <strong>CINCO</strong>. Ya tenéis una de las cinco cifras de la clave.</p>
+          </details>
+        </div>
+        <img src="/covers/el-ultimo-tren.jpg" alt="Portada del PDF El último tren" width="600" height="849" fetchpriority="high">
+      </div>
+      <div class="pdf-trail" id="ruta-pdf">
+        <h2>Elegid vuestra próxima parada</h2>
+        <ul class="trail-stops">
+          <li><a href="/cuanto-me-conoces?desde=portada"><img src="/covers/cuanto-me-conoces.jpg" alt="" width="340" height="480" loading="lazy"><span>¿Cuánto me conoces?</span></a></li>
+          <li><a href="/bingo-pareja"><img src="/covers/bingo-pareja.jpg" alt="" width="340" height="480" loading="lazy"><span>Bingo de pareja</span></a></li>
+          <li><a href="/juego-preguntas-parejas"><img src="/covers/juego-preguntas-parejas.jpg" alt="" width="340" height="480" loading="lazy"><span>Juego de 100 preguntas</span></a></li>
+        </ul>
+        <details>
+          <summary>Ver más portadas</summary>
+          <ul class="trail-more">
+            <li><a href="/inspired-by-68"><img src="/covers/inspired-by-68.jpg" alt="" width="340" height="480" loading="lazy"><span>Inspired by 68</span></a></li>
+            <li><a href="/calendario-12-citas"><img src="/covers/calendario-12-citas.jpg" alt="" width="340" height="480" loading="lazy"><span>Calendario de 12 citas</span></a></li>
+            <li><a href="/kit-noche-cita-casa"><img src="/covers/kit-noche-cita-casa.jpg" alt="" width="340" height="480" loading="lazy"><span>Kit noche de cita en casa</span></a></li>
+            <li><a href="/50-preguntas-profundas"><img src="/covers/50-preguntas-profundas.jpg" alt="" width="340" height="480" loading="lazy"><span>50 preguntas profundas</span></a></li>
+            <li><a href="/cuponera-experiencias"><img src="/covers/cuponera-experiencias.jpg" alt="" width="340" height="480" loading="lazy"><span>Cuponera de experiencias</span></a></li>
+            <li><a href="/calendario-52-citas"><img src="/covers/calendario-52-citas.jpg" alt="" width="340" height="480" loading="lazy"><span>Calendario de 52 citas</span></a></li>
+            <li><a href="/calendario-adviento-parejas"><img src="/covers/calendario-adviento-parejas.jpg" alt="" width="340" height="480" loading="lazy"><span>Calendario de Adviento</span></a></li>
+            <li><a href="/kit-navidad-pareja"><img src="/covers/kit-navidad-pareja.jpg" alt="" width="340" height="480" loading="lazy"><span>Kit Navidad en pareja</span></a></li>
+            <li><a href="/san-valentin"><img src="/covers/kit-san-valentin.jpg" alt="" width="340" height="480" loading="lazy"><span>Kit San Valentín</span></a></li>
+            <li><a href="/el-ultimo-tren"><img src="/covers/el-ultimo-tren.jpg" alt="" width="600" height="849" loading="lazy"><span>El último tren</span></a></li>
+          </ul>
+          <div class="trail-links">
+            <a class="route-link" href="/tienda#packs">Packs ahorro</a>
+            <a class="route-link" href="/crea-el-vuestro">Personalizados</a>
+            <a class="route-link" href="/tienda">Ver toda la tienda</a>
+          </div>
         </details>
       </div>
-      <img src="/covers/el-ultimo-tren.jpg" alt="Portada del PDF El último tren" width="600" height="849" fetchpriority="high">
     </div>
   </div>
 </section>
