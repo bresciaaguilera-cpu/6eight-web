@@ -285,6 +285,21 @@
 .home-header :is(a,button):focus-visible{outline:2px solid #f2c6b4;outline-offset:4px}
 </style>
 <style>
+.welcome-offer{background:#e8e9df;color:#22362b;text-align:center;overflow:hidden}
+.welcome-offer a{display:block;padding:9px 16px;font-size:.88rem;line-height:1.35}
+.welcome-offer a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.welcome-offer a:focus-visible{outline-offset:-4px}
+.welcome-offer a > span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+  .welcome-offer a > span{animation:welcome-slide 3.5s ease-out both}
+}
+@keyframes welcome-slide{
+  0%{transform:translateX(38px);opacity:0}
+  18%{opacity:1}
+  100%{transform:translateX(0);opacity:1}
+}
+.route-hero .purchase-facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:#22362b}
+.purchase-facts a{text-decoration:underline;text-underline-offset:3px}
 .christmas-campaign{background:#e8e9df;padding:16px 0;color:var(--verde)}
 .christmas-campaign[hidden]{display:none}
 .christmas-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;text-align:center}
@@ -307,6 +322,10 @@
   </div>
 </header>
 
+<div class="welcome-offer">
+  <a href="/tienda"><span><strong>12 minicitas de regalo</strong> en vuestro primer pedido <span aria-hidden="true">→</span></span></a>
+</div>
+
 <main>
 <section class="route-hero">
   <div class="wrap route-hero-grid">
@@ -318,8 +337,12 @@
         <button type="button" class="btn btn-primary" data-cart-add="el-ultimo-tren">Añadir a la cesta · 7,90&nbsp;€</button>
         <a class="route-link" href="/el-ultimo-tren">Ver qué incluye</a>
       </div>
-      <p class="route-trust"><strong>12 minicitas de regalo</strong> en vuestro primer pedido.</p>
       <p class="route-trust">PDF al instante · Solo necesitáis un lápiz</p>
+      <ul class="purchase-facts" aria-label="Información de compra">
+        <li>Pago a través de Stripe</li>
+        <li>Compra sin cuenta</li>
+        <li><a href="/preguntas-frecuentes">Ayuda con vuestro pedido</a></li>
+      </ul>
       <a class="route-link" href="#ruta-pdf">Explorar los PDF</a>
     </div>
     <div class="home-hero-side">
